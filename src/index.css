@@ -1,0 +1,165 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy-950: #07111f;
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #112b4f;
+  --color-cerulean-600: #1565c0;
+  --color-cerulean-500: #1f78e0;
+  --color-cerulean-400: #5aa9ff;
+  --color-solar-600: #c97d00;
+  --color-solar-500: #f09c00;
+  --color-solar-400: #ffc444;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 80px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes sun-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float-gentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.animate-sun-orbit {
+  animation: sun-orbit 60s linear infinite;
+}
+
+.animate-float-gentle {
+  animation: float-gentle 5.5s ease-in-out infinite;
+}
+
+.animate-flow-dash {
+  stroke-dasharray: 6 6;
+  animation: flow-dash 1.8s linear infinite;
+}
+
+.animate-pulse-ring {
+  transform-origin: center;
+  animation: pulse-ring 4.2s ease-in-out infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(21, 101, 192, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(21, 101, 192, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .hero-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(90, 169, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(90, 169, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.card-spotlight {
+  position: relative;
+}
+
+.card-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(240, 156, 0, 0.1),
+    transparent 62%
+  );
+  transition: opacity 0.25s ease;
+}
+
+.dark .card-spotlight::before {
+  background: radial-gradient(
+    420px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(90, 169, 255, 0.12),
+    transparent 62%
+  );
+}
+
+.card-spotlight:hover::before {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sun-orbit,
+  .animate-float-gentle,
+  .animate-flow-dash,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

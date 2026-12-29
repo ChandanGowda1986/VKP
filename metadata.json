@@ -1,0 +1,6 @@
+{
+  "name": "VKP Enterprise (SB Solar Product)",
+  "description": "Home products and services in Kanakapura, Karnataka — solar water heaters, RO/UV water purifiers, kitchen chimneys, UPS power backup, computers, and IT solutions with installation and AMC.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
